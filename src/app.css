@@ -27,10 +27,19 @@
     --font-size-base: 16px;
     --font-size-large: 20px;
     --font-size-small: 14px;
+
+
+    /*  another app  */
+      --ink: #16302B;
+  --ink-line: #24413A;
+  --paper: #EDEAE1;
+  --brass: #C99A3E;
+  --sage: #6B8F71;
+  --danger: #B85C4A;
 }
 
 /* Dark mode support */
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
     :root {
         --color-background: #1a1a2e;
         --color-surface: #16213e;
@@ -38,7 +47,7 @@
         --color-text-secondary: #bdc3c7;
         --color-border: #2c3e50;
     }
-}
+} */
 
 * {
     margin: 0;
@@ -47,14 +56,37 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+* { box-sizing: border-box; }
+
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: var(--font-size-base);
-    background: var(--color-background);
-    color: var(--color-text);
-    line-height: 1.5;
-    padding: 0;
-    margin: 0;
-    min-height: 100vh;
-    min-height: 100dvh; /* Dynamic viewport height for mobile */
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'IBM Plex Sans', sans-serif;
+  min-height: 100vh;
+}
+
+.mono { font-family: 'IBM Plex Mono', monospace; }
+
+.app-shell {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.app-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.25rem;
+}
+
+.app-subtitle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--brass);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 2rem;
 }
