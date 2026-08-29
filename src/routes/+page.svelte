@@ -39,7 +39,9 @@
     <input id="greet-input" placeholder="Enter a name..." bind:value={name} />
     <button type="submit">Greet</button>
   </form>
-  <p>{greetMsg}</p>
+  <p>{greetMsg}</p> 
+  <p style="color:red; font-weight:bold; text-decoration: underline;  font-size: 20px;">To close the window, click the close button in the title bar.</p>
+  ahamdwali khan sayed wali mohammadi khan 124 
 </main>
 
 <style>

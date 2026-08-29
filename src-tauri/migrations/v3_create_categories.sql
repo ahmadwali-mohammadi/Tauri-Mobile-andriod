@@ -1,0 +1,6 @@
+CREATE TABLE categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+ALTER TABLE todos ADD COLUMN category_id INTEGER REFERENCES categories(id);
