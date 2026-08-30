@@ -1,5 +1,9 @@
 import Database from "@tauri-apps/plugin-sql";
 import  type { Todo } from '../types/types';
+import {appDataDir,join} from "@tauri-apps/api/path";
+import {copyFile, remove} from "@tauri-apps/plugin-fs";
+
+const DB_FILENAME = 'todo.db';
 
 let dbInstance: Database | null = null;
 
@@ -40,4 +44,34 @@ export async function toggleTodo(id: number, done: boolean): Promise<void> {
 export async function deleteTodo(id: number): Promise<void> {
   const db = await getDb();
   await db.execute('DELETE FROM todos WHERE id = $1', [id]);
+}
+
+// Function to export the database file to a specified path
+export async function backupDatabase(sourcePath: string): Promise<void> {
+  const db = await getDb();
+  await db.execute('VACUUM INTO $1', [sourcePath]); // Ensure the database is compacted before copying
+}
+
+// Function to restore the database from a specified backup path
+
+export async function restoreDatabase(sourcePath: string): Promise<void> {
+  const dataDir = await appDataDir();
+  const liveDbPath = await join(dataDir, DB_FILENAME);
+
+  // close the existing connection to the database befor restoring
+  if(dbInstance){
+    await dbInstance.close();
+    dbInstance = null;
+  }
+
+  // Remove the existing database file
+  await remove(liveDbPath).catch(() => {
+    // Ignore errors if the file doesn't exist
+  });
+
+  // Copy the backup database file to the live database location
+  await copyFile(sourcePath, liveDbPath);
+
+  // Reopen the database connection
+  await getDb();
 }
