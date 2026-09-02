@@ -5,6 +5,8 @@ import {copyFile, remove} from "@tauri-apps/plugin-fs";
 
 const DB_FILENAME = 'todo.db';
 
+export const TODO_LIMIT = 20; // Limit the number of todos fetched from the database
+
 let dbInstance: Database | null = null;
 
 async function getDatabaseInstance(): Promise<Database> {
@@ -52,6 +54,14 @@ export async function backupDatabase(sourcePath: string): Promise<void> {
   await db.execute('VACUUM INTO $1', [sourcePath]); // Ensure the database is compacted before copying
 }
 
+// get todo limit count 
+export async function getTodoLimit(): Promise<number> {
+  const db = await getDb();
+  const result = await db.select<{ count: number } []>(
+    'SELECT COUNT(*) as count FROM todos'
+  );
+  return result[0].count;
+}
 // Function to restore the database from a specified backup path
 
 export async function restoreDatabase(sourcePath: string): Promise<void> {

@@ -1,50 +1,26 @@
-<!-- src/lib/TodoForm.svelte -->
+<!-- src/lib/TodoList.svelte -->
 <script lang="ts">
   import { todos } from '../store/todos';
-  let title = '';
-
-  async function submit() {
-    if (!title.trim()) return;
-    await todos.add(title.trim());
-    title = '';
-  }
+  import TodoItem from './TodoItem.svelte';
 </script>
 
-<form on:submit|preventDefault={submit} class="entry-form">
-  <input
-    class="mono"
-    bind:value={title}
-    placeholder="LOG NEW ITEM…"
-    aria-label="New todo title"
-  />
-  <button type="submit">Add to manifest</button>
-</form>
+{#if $todos.length === 0}
+  <p class="empty mono">MANIFEST EMPTY — LOG YOUR FIRST ITEM ABOVE</p>
+{:else}
+  <div class="manifest">
+    {#each $todos as todo (todo.id)}
+      <TodoItem {todo} />
+    {/each}
+  </div>
+{/if}
 
 <style>
-  .entry-form {
-    display: flex;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
+  .manifest { border-top: 1px solid var(--ink-line); }
+  .empty {
+    opacity: 0.4;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding: 2rem 0;
+    text-align: center;
   }
-  input {
-    flex: 1;
-    background: transparent;
-    border: 1px solid var(--ink-line);
-    color: var(--paper);
-    padding: 0.7rem 0.9rem;
-    font-size: 0.85rem;
-    border-radius: 2px;
-  }
-  input::placeholder { color: rgba(237,234,225,0.35); }
-  input:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
-  button {
-    background: var(--brass);
-    color: var(--ink);
-    border: none;
-    padding: 0 1.1rem;
-    font-weight: 500;
-    border-radius: 2px;
-    cursor: pointer;
-  }
-  button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 </style>

@@ -1,7 +1,25 @@
 <script lang="ts">
-  import type { Todo } from './types';
-  import { todos } from '../store/todos';
+  import type { Todo } from '../types/types';
+  import { todos, TODO_LIMIT } from '../store/todos';
+  let title = '';
+  let error ='';
+  let count =0;
 
+  todos.subscribe((list) => (count = list.length));
+  
+  async function submit(){
+    if(!title.trim()) return;
+    const result = await todos.add(title.trim());
+
+    if(!result.ok){
+      error = result.reason || 'Could not add item';
+      setTimeout(() => (error = ''), 3000);
+      return;
+    }
+
+    title='';
+    error='';
+  }
   export let todo: Todo;
 </script>
 
